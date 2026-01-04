@@ -1,21 +1,21 @@
-name : Data Engginer CI
+name: Data Engineering Continues Integration
 
 on:
   push:
-    branches: ["main"]
-  pull_request
-
+    branches:
+      - main
+  pull_request:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
-    steps: 
+    steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set Up Docker
+      - name: Set up Docker
         uses: docker/setup-buildx-action@v3
 
-      - name: Build Docker Image
-        run : docker build -t data-engginer-elt
+      - name: Build Docker image
+        run: docker build -t data-engginer-elt .
